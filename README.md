@@ -7,17 +7,18 @@
     </picture>
   </a>
 
-  <h1>SUNTEK RK Flash Studio for macOS</h1>
+  <h1>SUNTEK RK Flash Studio (macOS &amp; Windows)</h1>
 
   <p>
-    <strong>Official macOS Firmware Flashing &amp; Device Management Studio for SUNTEK Rockchip Commercial Terminals</strong> &middot; <em>Enjoy Smarter Service</em><br>
-    Self-contained Universal 2 (<code>Apple Silicon</code> + <code>Intel</code>) desktop tool by <strong>SUNTEK Technology Co., Ltd.</strong>
+    <strong>Official macOS &amp; Windows Firmware Flashing &amp; Device Servicing Release for SUNTEK Rockchip Commercial Terminals</strong> &middot; <em>Enjoy Smarter Service</em><br>
+    Includes the self-contained Universal 2 (<code>Apple Silicon</code> + <code>Intel</code>) macOS Studio app and the official Windows Rockchip driver &amp; flashing bundle by <strong>SUNTEK Technology Co., Ltd.</strong>
   </p>
 
   <p>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Commercial_Utility-172A88?style=for-the-badge" alt="License"></a>
     <a href="https://github.com/SUNTEK-Official/suntek-rk-flash-studio/releases"><img src="https://img.shields.io/github/v/release/SUNTEK-Official/suntek-rk-flash-studio?style=for-the-badge&color=0D9488&label=Release" alt="Latest Release"></a>
-    <img src="https://img.shields.io/badge/macOS-12.0%2B_Universal_2-2563EB?style=for-the-badge" alt="macOS Universal 2">
+    <img src="https://img.shields.io/badge/macOS-12.0%2B_Universal_2_(Notarized)-2563EB?style=for-the-badge" alt="macOS Universal 2">
+    <img src="https://img.shields.io/badge/Windows-10_%2F_11_(Included_in_Release)-0078D4?style=for-the-badge" alt="Windows Included in Release">
     <img src="https://img.shields.io/badge/Languages-14_Languages-18339F?style=for-the-badge" alt="14 Supported Languages">
     <a href="mailto:support@suntekai.com"><img src="https://img.shields.io/badge/Support-support%40suntekai.com-0B1437?style=for-the-badge" alt="Support"></a>
   </p>
@@ -34,11 +35,14 @@
   <img src="https://raw.githubusercontent.com/SUNTEK-Official/.github/main/profile/assets/banner-product-family.webp" alt="SUNTEK Rockchip Commercial Terminals" width="100%">
 </div>
 
+> [!IMPORTANT]
+> **Both macOS and Windows Tools Are Bundled in Every Release**: Each [**GitHub Release**](https://github.com/SUNTEK-Official/suntek-rk-flash-studio/releases/latest) distributes **both** the Developer-ID signed &amp; Apple-Notarized macOS Universal 2 installer (`.dmg`) **and** the Windows Rockchip driver &amp; flashing bundle (`.zip`), verified together in `SHA256SUMS.txt`.
+
 ---
 
 ## Overview & Guided Workflow
 
-**SUNTEK RK Flash Studio** is the official macOS desktop workstation for upgrading, backing up, diagnosing, and servicing **SUNTEK Rockchip commercial terminals** over USB and LAN ADB. Designed for field engineers, distributors, service centers, and first-time operators, it packages Rockchip `Upgrade Tool v2.13` and Android `adb` inside a signed native macOS `.app` bundle with zero Homebrew, Python, or kernel driver setup required.
+**SUNTEK RK Flash Studio** is the official macOS desktop workstation for upgrading, backing up, diagnosing, and servicing **SUNTEK Rockchip commercial terminals** over USB and LAN ADB, paired with the official Windows Rockchip `DriverAssistant` &amp; `RKDevTool` package for Windows workstations. Designed for field engineers, distributors, service centers, and first-time operators, the macOS edition packages Rockchip `Upgrade Tool v2.13` and Android `adb` inside a signed &amp; Apple-notarized native macOS `.app` bundle with zero Homebrew, Python, or kernel driver setup required.
 
 ```mermaid
 flowchart LR
@@ -49,7 +53,7 @@ flowchart LR
 ```
 
 > [!NOTE]
-> Application source code and proprietary servicing tools are the intellectual property of **SUNTEK Technology Co., Ltd.** This public repository hosts official documentation and SHA-256 verified signed macOS `.dmg` installers distributed exclusively via [**GitHub Releases**](https://github.com/SUNTEK-Official/suntek-rk-flash-studio/releases).
+> Application source code and proprietary servicing tools are the intellectual property of **SUNTEK Technology Co., Ltd.** This public repository hosts official documentation and SHA-256 verified macOS `.dmg` and Windows `.zip` packages distributed exclusively via [**GitHub Releases**](https://github.com/SUNTEK-Official/suntek-rk-flash-studio/releases).
 
 ---
 
@@ -73,13 +77,12 @@ flowchart LR
 
 ---
 
-## Highlights in v1.1.0
+## Highlights in v1.2.0
 
-- **Beginner Quick-Start & Dual Connection Cards**: Added a first-run 3-step quick-start modal and dual-scenario USB connection cards (**Normal Boot Auto-Loader** vs **Button MaskROM** with 10-second countdown timer).
-- **MD5 Verifier & Read-Only Dry-Run**: Added optional streaming MD5 integrity verification and pre-flash Dry-Run summary before writing `update.img`.
-- **5-Item Post-Flash Boot Acceptance & Reports**: Verifies Rockchip platform, Verified Boot / AVB, OS Build ID, Security Patch, and Storage Mount health over ADB and saves masked Markdown + JSON acceptance reports automatically.
-- **ADB Device Manager & LAN Discovery**: Full APK management, visual file browser, screenshot/logcat tools, USB-to-Loader switching, and automatic macOS Bonjour wireless ADB discovery.
-- **Apple Silicon USB Speed & MaskROM Guides**: Detects slow USB 1.1 negotiation, translates hardware errors (`Boot 471 DDR`, `Boot 472 USB`, `FlashInfo`, `IDBlock`), and protects sensitive partitions by default.
+- **Apple Notarization & Gatekeeper Ready**: macOS `.app` and `.dmg` builds are Developer-ID signed, Apple-notarized, and stapled for seamless Gatekeeper verification.
+- **Built-in Release Update Notification**: Checks GitHub Releases automatically on launch (with 6-hour caching and manual check in **Settings** / **About**) and displays a clickable bottom-left prompt in the sidebar whenever a newer release is available.
+- **Unified macOS + Windows Release Bundle**: Every GitHub Release now ships **both** `SUNTEK-RK-Flash-Studio-<version>.dmg` (macOS Universal 2) and `SUNTEK-RK-Flash-Tools-Drivers-Windows.zip` (DriverAssistant v5.13 + RKDevTool v3.28 English) with unified `SHA256SUMS.txt`.
+- **Protocol, Safety & Reliability Fixes**: Fixes `upgrade_tool` hexadecimal `-s` LocationID targeting and numeric `ssd` storage switching, strips ANSI escapes in partition/diagnostic outputs, expands `RKAF` inspection beyond 40 partitions, blocks unknown-size erase/backup and LBA-overlapping batch writes, and masks hardware serials in exported diagnostics reports.
 
 ---
 
@@ -93,27 +96,61 @@ flowchart LR
       </a>
     </td>
     <td>
-      <h3>SUNTEK RK Flash Studio v1.1.0 (macOS Universal 2)</h3>
-      <p>Download the signed disk image and checksum manifest directly from the <a href="https://github.com/SUNTEK-Official/suntek-rk-flash-studio/releases/latest"><b>Latest GitHub Release</b></a>.</p>
-      <ul>
-        <li><code>SUNTEK-RK-Flash-Studio-1.1.0.dmg</code> &mdash; Signed macOS 12.0+ Universal 2 installer (Apple Silicon + Intel)</li>
-        <li><code>SHA256SUMS.txt</code> &mdash; Official SHA-256 verification digest</li>
-      </ul>
+      <h3>SUNTEK RK Flash Studio v1.2.0 (macOS &amp; Windows)</h3>
+      <p>Download both platform packages and the unified checksum manifest directly from the <a href="https://github.com/SUNTEK-Official/suntek-rk-flash-studio/releases/latest"><b>Latest GitHub Release</b></a>.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Asset Filename</th>
+            <th>Platform</th>
+            <th>Contents</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>SUNTEK-RK-Flash-Studio-1.2.0.dmg</code></td>
+            <td>macOS 12.0+ (Apple Silicon &amp; Intel)</td>
+            <td>Signed &amp; Apple-Notarized <b>SUNTEK RK Flash Studio.app</b></td>
+          </tr>
+          <tr>
+            <td><code>SUNTEK-RK-Flash-Tools-Drivers-Windows.zip</code></td>
+            <td>Windows 10 / 11 (x64 &amp; x86)</td>
+            <td>Step 1: DriverAssistant v5.13 &amp; Step 2: RKDevTool v3.28 (English)</td>
+          </tr>
+          <tr>
+            <td><code>SHA256SUMS.txt</code></td>
+            <td>macOS &amp; Windows</td>
+            <td>Unified SHA-256 checksum manifest for both packages</td>
+          </tr>
+        </tbody>
+      </table>
     </td>
   </tr>
 </table>
 
-Always verify the downloaded `.dmg` checksum in macOS Terminal before installation:
+Always verify downloaded package checksums against `SHA256SUMS.txt` before installation:
 
 ```bash
+# macOS Terminal
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-### Installation
+```powershell
+# Windows PowerShell
+Get-FileHash .\SUNTEK-RK-Flash-Tools-Drivers-Windows.zip -Algorithm SHA256
+```
 
-1. Double-click `SUNTEK-RK-Flash-Studio-1.1.0.dmg` to mount the disk image.
+### macOS Installation
+
+1. Double-click `SUNTEK-RK-Flash-Studio-1.2.0.dmg` to mount the disk image.
 2. Drag **SUNTEK RK Flash Studio.app** into your **Applications** folder.
-3. Launch **SUNTEK RK Flash Studio** from **Applications** (the UI automatically matches your macOS system language, or switch anytime via the sidebar globe menu).
+3. Launch **SUNTEK RK Flash Studio** from **Applications** (the interface automatically matches your macOS system language, or switch anytime via the sidebar globe menu).
+
+### Windows Installation
+
+1. Download `SUNTEK-RK-Flash-Tools-Drivers-Windows.zip`, verify its SHA-256 hash, and extract it to a local folder.
+2. Extract `Step 1 - DriverAssistant_v5.13.zip` and run `DriverInstall.exe` as Administrator (**Install Driver**; click **Uninstall Driver** first when upgrading older drivers).
+3. Extract `Step 2 - RKDevTool_v3.28_English.zip` and run `RKDevTool.exe`.
 
 ---
 
@@ -147,8 +184,8 @@ shasum -a 256 -c SHA256SUMS.txt
 </details>
 
 <details>
-<summary><b>macOS warns about opening an app downloaded from the Internet</b></summary>
-<p>Always verify the <code>.dmg</code> with <code>shasum -a 256 -c SHA256SUMS.txt</code>. The application is Developer-ID signed; if macOS prompts on first launch from Downloads, copy it to <b>Applications</b> first and open it via Control-click &rarr; <b>Open</b>.</p>
+<summary><b>macOS asks to confirm opening an app downloaded from the Internet</b></summary>
+<p>Always verify the <code>.dmg</code> with <code>shasum -a 256 -c SHA256SUMS.txt</code>. The application and <code>.dmg</code> are Developer-ID signed, Apple-notarized, and stapled; copy <b>SUNTEK RK Flash Studio.app</b> to <b>Applications</b> and confirm <b>Open</b> on first launch.</p>
 </details>
 
 ---
