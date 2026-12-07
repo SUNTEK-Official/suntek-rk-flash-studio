@@ -77,11 +77,12 @@ flowchart LR
 
 ---
 
-## Highlights in v1.2.1
+## Highlights in v1.2.2
 
-- **Accurate Post-Flash Storage & Userdebug Acceptance**: 5-item post-flash acceptance now parses `/data` / `/vendor` capacity lines cleanly (skipping `df -h` column headers) and properly marks unlocked `userdebug` builds (`verifiedbootstate=orange`) as passing.
-- **Update Check Race Guard & UI Consistency**: Concurrent auto/manual release update checks are generation-guarded, and **About** displays `v1.2.1` consistently with **Settings**.
-- **Apple Notarization & Unified Windows Bundle**: Every GitHub Release ships Apple-Notarized **SUNTEK RK Flash Studio** (`1.2.1`) alongside `SUNTEK-RK-Flash-Tools-Drivers-Windows.zip` and `SHA256SUMS.txt`.
+- **Multi-Device Flash Report Isolation**: Clears stale cached ADB diagnostics when starting a new flash so sequential flashes never mix previous device serials into `firmware_upgrade` reports.
+- **Android 14–16 POSIX Storage Probing**: Uses `df -Ph` single-line output formatting so long `/dev/block/dm-*` paths report `/data` accurately in post-flash acceptance checks.
+- **Shared Mac SHM Permissions**: Ensures `/upgrade_tool_mutex` uses `0666` permissions for smooth operation across multiple macOS user accounts.
+- **Apple Notarization & Unified Windows Bundle**: Every GitHub Release ships Apple-Notarized **SUNTEK RK Flash Studio** (`1.2.2`) alongside `SUNTEK-RK-Flash-Tools-Drivers-Windows.zip` and `SHA256SUMS.txt`.
 
 ---
 
@@ -95,7 +96,7 @@ flowchart LR
       </a>
     </td>
     <td>
-      <h3>SUNTEK RK Flash Studio v1.2.1 (macOS &amp; Windows)</h3>
+      <h3>SUNTEK RK Flash Studio v1.2.2 (macOS &amp; Windows)</h3>
       <p>Download both platform packages and the unified checksum manifest directly from the <a href="https://github.com/SUNTEK-Official/suntek-rk-flash-studio/releases/latest"><b>Latest GitHub Release</b></a>.</p>
       <table>
         <thead>
@@ -107,7 +108,7 @@ flowchart LR
         </thead>
         <tbody>
           <tr>
-            <td><code>SUNTEK-RK-Flash-Studio-1.2.1.dmg</code></td>
+            <td><code>SUNTEK-RK-Flash-Studio-1.2.2.dmg</code></td>
             <td>macOS 12.0+ (Apple Silicon &amp; Intel)</td>
             <td>Signed &amp; Apple-Notarized <b>SUNTEK RK Flash Studio.app</b></td>
           </tr>
@@ -141,7 +142,7 @@ Get-FileHash .\SUNTEK-RK-Flash-Tools-Drivers-Windows.zip -Algorithm SHA256
 
 ### macOS Installation
 
-1. Double-click `SUNTEK-RK-Flash-Studio-1.2.1.dmg` to mount the disk image.
+1. Double-click `SUNTEK-RK-Flash-Studio-1.2.2.dmg` to mount the disk image.
 2. Drag **SUNTEK RK Flash Studio.app** into your **Applications** folder.
 3. Launch **SUNTEK RK Flash Studio** from **Applications** (the interface automatically matches your macOS system language, or switch anytime via the sidebar globe menu).
 
