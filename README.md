@@ -28,7 +28,7 @@
     <a href="#key-features">Features</a> &nbsp;&bull;&nbsp;
     <a href="#official-downloads--sha-256-verification">Downloads</a> &nbsp;&bull;&nbsp;
     <a href="#quick-start-guide">Quick Start</a> &nbsp;&bull;&nbsp;
-    <a href="./docs/WINDOWS_FLASH_GUIDE.md">Windows Guide</a> &nbsp;&bull;&nbsp;
+    <a href="./docs/SUNTEK-Rockchip-Windows-Firmware-Upgrade-SOP-EN.pdf">Windows Guide (PDF)</a> &nbsp;&bull;&nbsp;
     <a href="#troubleshooting--faq">FAQ</a> &nbsp;&bull;&nbsp;
     <a href="#support">Support</a>
   </p>
@@ -121,7 +121,7 @@ flowchart LR
           <tr>
             <td><code>SUNTEK-Rockchip-Windows-Firmware-Upgrade-SOP-EN.pdf</code></td>
             <td>Windows 10 / 11</td>
-            <td>Illustrated Windows Firmware Upgrade SOP (<a href="./docs/WINDOWS_FLASH_GUIDE.md">Markdown</a> &middot; <a href="./docs/SUNTEK-Rockchip-Windows-Firmware-Upgrade-SOP-EN.pdf">PDF</a>)</td>
+            <td>Illustrated Windows Firmware Upgrade SOP (<a href="./docs/SUNTEK-Rockchip-Windows-Firmware-Upgrade-SOP-EN.pdf">PDF</a>)</td>
           </tr>
           <tr>
             <td><code>SHA256SUMS.txt</code></td>
@@ -154,7 +154,7 @@ Get-FileHash .\SUNTEK-RK-Flash-Tools-Drivers-Windows.zip -Algorithm SHA256
 
 ### Windows Installation &amp; Step-by-Step Guide
 
-> For the complete illustrated procedure (ADB soft-switch vs. hardware Bootkey entry, firmware metadata checks, progress log milestones, and brick recovery), see the **[Windows Firmware Upgrade Guide (SOP)](./docs/WINDOWS_FLASH_GUIDE.md)** or download the printable **[PDF Guide](./docs/SUNTEK-Rockchip-Windows-Firmware-Upgrade-SOP-EN.pdf)**.
+> For the complete illustrated procedure (ADB soft-switch vs. hardware Bootkey entry, firmware metadata checks, progress log milestones, and brick recovery), download the **[Windows Firmware Upgrade Guide (PDF)](./docs/SUNTEK-Rockchip-Windows-Firmware-Upgrade-SOP-EN.pdf)**.
 
 1. Download `SUNTEK-RK-Flash-Tools-Drivers-Windows.zip`, verify its SHA-256 hash, and extract it to a local folder.
 2. Extract `Step 1 - DriverAssistant_v5.13.zip` and run `DriverInstall.exe` as Administrator (**Install Driver**; click **Uninstall Driver** first when upgrading older drivers).
