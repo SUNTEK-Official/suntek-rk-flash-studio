@@ -28,6 +28,7 @@
     <a href="#key-features">Features</a> &nbsp;&bull;&nbsp;
     <a href="#official-downloads--sha-256-verification">Downloads</a> &nbsp;&bull;&nbsp;
     <a href="#quick-start-guide">Quick Start</a> &nbsp;&bull;&nbsp;
+    <a href="./docs/WINDOWS_FLASH_GUIDE.md">Windows Guide</a> &nbsp;&bull;&nbsp;
     <a href="#troubleshooting--faq">FAQ</a> &nbsp;&bull;&nbsp;
     <a href="#support">Support</a>
   </p>
@@ -118,9 +119,14 @@ flowchart LR
             <td>Step 1: DriverAssistant v5.13 &amp; Step 2: RKDevTool v3.28 (English)</td>
           </tr>
           <tr>
+            <td><code>SUNTEK-Rockchip-Windows-Firmware-Upgrade-SOP-EN.pdf</code></td>
+            <td>Windows 10 / 11</td>
+            <td>Illustrated Windows Firmware Upgrade SOP (<a href="./docs/WINDOWS_FLASH_GUIDE.md">Markdown</a> &middot; <a href="./docs/SUNTEK-Rockchip-Windows-Firmware-Upgrade-SOP-EN.pdf">PDF</a>)</td>
+          </tr>
+          <tr>
             <td><code>SHA256SUMS.txt</code></td>
             <td>macOS &amp; Windows</td>
-            <td>Unified SHA-256 checksum manifest for both packages</td>
+            <td>Unified SHA-256 checksum manifest for all release files</td>
           </tr>
         </tbody>
       </table>
@@ -146,11 +152,13 @@ Get-FileHash .\SUNTEK-RK-Flash-Tools-Drivers-Windows.zip -Algorithm SHA256
 2. Drag **SUNTEK RK Flash Studio.app** into your **Applications** folder.
 3. Launch **SUNTEK RK Flash Studio** from **Applications** (the interface automatically matches your macOS system language, or switch anytime via the sidebar globe menu).
 
-### Windows Installation
+### Windows Installation &amp; Step-by-Step Guide
+
+> For the complete illustrated procedure (ADB soft-switch vs. hardware Bootkey entry, firmware metadata checks, progress log milestones, and brick recovery), see the **[Windows Firmware Upgrade Guide (SOP)](./docs/WINDOWS_FLASH_GUIDE.md)** or download the printable **[PDF Guide](./docs/SUNTEK-Rockchip-Windows-Firmware-Upgrade-SOP-EN.pdf)**.
 
 1. Download `SUNTEK-RK-Flash-Tools-Drivers-Windows.zip`, verify its SHA-256 hash, and extract it to a local folder.
 2. Extract `Step 1 - DriverAssistant_v5.13.zip` and run `DriverInstall.exe` as Administrator (**Install Driver**; click **Uninstall Driver** first when upgrading older drivers).
-3. Extract `Step 2 - RKDevTool_v3.28_English.zip` and run `RKDevTool.exe`.
+3. Extract `Step 2 - RKDevTool_v3.28_English.zip`, run `RKDevTool.exe`, switch to **Upgrade Firmware**, enter **Loader** mode (via ADB `Switch` or hardware Bootkey), load the extracted `.img` file, and click **Upgrade**.
 
 ---
 
