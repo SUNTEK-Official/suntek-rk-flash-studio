@@ -60,7 +60,7 @@ flowchart LR
 
 ## Key Features
 
-- **Native Universal 2 macOS Application**: Supports both **Apple Silicon** and **Intel** (`x86_64`) Macs running **macOS 12.0 (Monterey)** or newer, signed with an Apple Developer ID certificate in a compact **14.9 MiB** `.dmg`.
+- **Native Universal 2 macOS Application**: Supports both **Apple Silicon** and **Intel** (`x86_64`) Macs running **macOS 12.0 (Monterey)** or newer, signed with an Apple Developer ID certificate in a compact **15.1 MiB** `.dmg`.
 - **Zero-Install Self-Contained Runtime**: Native Rockchip `Upgrade Tool v2.13` and Android Platform-Tools `adb` are embedded inside the application bundle — no kernel drivers, Python runtime, or Homebrew packages required.
 - **14 Built-in Languages (Auto-Detect & Live Switching)**: Automatically matches the macOS system language or switches live from the sidebar globe menu or **Settings** (`Cmd + ,`) across **14 languages**:
   - `English` (`en`), `Simplified Chinese` (`zh-Hans`), `Traditional Chinese` (`zh-Hant`), `Spanish` (`es`), `French` (`fr`), `German` (`de`), `Russian` (`ru`), `Portuguese` (`pt`), `Italian` (`it`), `Romanian` (`ro`), `Turkish` (`tr`), `Polish` (`pl`), `Dutch` (`nl`), and `Indonesian` (`id`).
@@ -78,12 +78,13 @@ flowchart LR
 
 ---
 
-## Highlights in v1.2.4
+## Highlights in v1.2.5
 
-- **Expanded Rockchip SoC Compatibility & Loader Parsing**: Fixes USB PID-to-SoC mapping for RK3566, RK3568, and related Rockchip targets so matching factory firmware packages are accepted reliably, and corrects embedded `RKFW` Loader version formatting.
-- **Device-Bound Safety Guards**: Locks destructive operations and partition writes to the confirmed target unit, invalidates cached partition tables after device switches or full-package upgrades, limits automatic ADB-to-Loader switching strictly to USB-attached devices, and normalizes LBA hex addressing consistently.
-- **Reliable Backups, History & Privacy-Safe Diagnostics**: Verifies partition backup sizes before committing files, records cancelled and failed write operations in history, prevents unintended overwrites during firmware unpacking or file transfers, and masks device serial numbers and local IP addresses in exported diagnostic reports.
-- **Apple Notarization & Unified Windows Bundle**: Every GitHub Release ships Apple-Notarized **SUNTEK RK Flash Studio** (`1.2.4`) alongside `SUNTEK-RK-Flash-Tools-Drivers-Windows.zip` and `SHA256SUMS.txt`.
+- **Reliable RK3576 MaskROM Flashing on macOS**: Eliminates USB re-enumeration timing failures in MaskROM mode by detecting active RAM MiniLoader sessions, assembling SHA-256-verified `RKNS` IDBlocks, and flashing GPT, primary/backup IDBlocks, and all firmware partitions cleanly without double-sending Boot.
+- **Native Android Sparse Partition Support**: Automatically detects Android sparse images (`0xED26FF3A`, such as `super.img`) and passes partition sector counts during single-partition, batch, and raw LBA flashing.
+- **Guarded Erase-and-Flash Workflow**: Adds an opt-in **Erase Full Flash Before Upgrading (`ef`)** option with mandatory `ERASE-FLASH` confirmation, auto-recovery from MaskROM re-enumeration races, and automatic reset back to off after completion.
+- **Clearer Error Diagnostics & Flash-Mode Status**: Surfaces actionable diagnostics for MaskROM USB re-enumeration interruptions and sparse partition sizing, and clarifies the top-bar ADB selector while in MaskROM / Loader mode across all 14 languages.
+- **Apple Notarization & Unified Windows Bundle**: Every GitHub Release ships Apple-Notarized **SUNTEK RK Flash Studio** (`1.2.5`) alongside `SUNTEK-RK-Flash-Tools-Drivers-Windows.zip` and `SHA256SUMS.txt`.
 
 ---
 
@@ -97,7 +98,7 @@ flowchart LR
       </a>
     </td>
     <td>
-      <h3>SUNTEK RK Flash Studio v1.2.4 (macOS &amp; Windows)</h3>
+      <h3>SUNTEK RK Flash Studio v1.2.5 (macOS &amp; Windows)</h3>
       <p>Download both platform packages and the unified checksum manifest directly from the <a href="https://github.com/SUNTEK-Official/suntek-rk-flash-studio/releases/latest"><b>Latest GitHub Release</b></a>.</p>
       <table>
         <thead>
@@ -109,7 +110,7 @@ flowchart LR
         </thead>
         <tbody>
           <tr>
-            <td><code>SUNTEK-RK-Flash-Studio-1.2.4.dmg</code></td>
+            <td><code>SUNTEK-RK-Flash-Studio-1.2.5.dmg</code></td>
             <td>macOS 12.0+ (Apple Silicon &amp; Intel)</td>
             <td>Signed &amp; Apple-Notarized <b>SUNTEK RK Flash Studio.app</b></td>
           </tr>
@@ -148,7 +149,7 @@ Get-FileHash .\SUNTEK-RK-Flash-Tools-Drivers-Windows.zip -Algorithm SHA256
 
 ### macOS Installation
 
-1. Double-click `SUNTEK-RK-Flash-Studio-1.2.4.dmg` to mount the disk image.
+1. Double-click `SUNTEK-RK-Flash-Studio-1.2.5.dmg` to mount the disk image.
 2. Drag **SUNTEK RK Flash Studio.app** into your **Applications** folder.
 3. Launch **SUNTEK RK Flash Studio** from **Applications** (the interface automatically matches your macOS system language, or switch anytime via the sidebar globe menu).
 
